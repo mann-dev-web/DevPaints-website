@@ -1,0 +1,409 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+/* =====================================================================
+   PART 1 — CardSwap का base CSS (component चलने के लिए ज़रूरी)
+   ===================================================================== */
+
+.card-swap {
+  position: relative;
+  width: 100%;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y; /* phone पर ऊपर-नीचे scroll चलता रहे */
+}
+.card-swap:focus-visible {
+  outline: 2px solid #d4a400;
+  outline-offset: 6px;
+  border-radius: 18px;
+}
+
+/* यह अदृश्य डिब्बा section की ऊँचाई तय करता है */
+.card-swap-sizer {
+  width: 100%;
+  max-width: var(--swap-stage-w);
+  margin: 0 auto;
+  aspect-ratio: var(--swap-ratio);
+  pointer-events: none;
+}
+.card-swap-sizer span {
+  display: block;
+}
+
+/* Stage: सारे cards का मंच (3D perspective यहीं से मिलता है) */
+.card-swap-stage {
+  position: absolute;
+  left: 70%;
+  top: 50%;
+  width: var(--swap-stage-w);
+  height: var(--swap-stage-h);
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+  perspective: 900px;
+}
+
+.card-swap-slot {
+  position: absolute;
+  left: calc(var(--swap-ox) - var(--swap-w) / 2);
+  top: calc(var(--swap-oy) - var(--swap-h) / 2);
+  width: var(--swap-w);
+  height: var(--swap-h);
+  border-radius: var(--swap-radius);
+  transform-origin: center center;
+  will-change: transform;
+  backface-visibility: hidden;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card-swap-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: inherit;
+  color: var(--swap-ink);
+  background: var(--swap-tile);
+  border: 1px solid var(--swap-tile-edge);
+  box-shadow: var(--swap-shadow);
+}
+.card-swap-card-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 var(--swap-tile-highlight);
+}
+/* पीछे के cards को हल्का गहरा करने वाली परत */
+.card-swap-shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--swap-shade);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* CardSwap के default (items वाले) cards */
+.card-swap-item {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 16px;
+}
+.card-swap-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.card-swap-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--swap-badge);
+}
+.card-swap-media {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--swap-media-edge);
+}
+.card-swap-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =====================================================================
+   PART 2 — Customer Reviews section
+   ===================================================================== */
+
+.reviews {
+  --gold: #f5c400;
+  --gold-dark: #d4a400;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --muted: #6b6b62;
+  --line: rgba(28, 28, 25, 0.14);
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 90px 40px 100px;
+  background: linear-gradient(180deg, #fffdf2 0%, #fff7d6 100%);
+  color: #1c1c19;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  scroll-margin-top: 80px;
+}
+.reviews *,
+.reviews *::before,
+.reviews *::after {
+  box-sizing: border-box;
+}
+/* पीछे की हल्की सुनहरी चमक */
+.reviews::before {
+  content: "";
+  position: absolute;
+  right: -10%;
+  top: 10%;
+  width: 55%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(245, 196, 0, 0.28), transparent 65%);
+  pointer-events: none;
+}
+
+/* Dark theme (reviewsData.js में theme: "dark" करने पर) */
+.reviews--dark {
+  --muted: #a9a8b3;
+  --line: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, #17151e 0%, #0f0d14 100%);
+  color: #f4f4f5;
+}
+.reviews--dark::before {
+  background: radial-gradient(circle, rgba(245, 196, 0, 0.16), transparent 65%);
+}
+
+.reviews-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 48px;
+}
+
+/* ---------- बाईं तरफ़ का text ---------- */
+.reviews-copy {
+  align-self: start;
+}
+.reviews-title {
+  margin: 0 0 16px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 800; /* bold */
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  line-height: 1.1;
+}
+.reviews-title::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 6px;
+  margin-top: 18px;
+  border-radius: 999px;
+  background: var(--gold);
+}
+.reviews-subtitle {
+  margin: 0 0 22px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.reviews-hint {
+  margin: 0 0 28px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.reviews-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.reviews-arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: inherit;
+  background: transparent;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.6s var(--ease), background 0.4s var(--ease),
+    color 0.4s var(--ease), box-shadow 0.6s var(--ease);
+}
+.reviews-arrow:hover,
+.reviews-arrow:focus-visible {
+  transform: translateY(-5px) scale(1.1);
+  background: var(--gold);
+  color: #1c1c19;
+  box-shadow: 0 14px 24px rgba(212, 164, 0, 0.4);
+}
+.reviews-arrow:active {
+  transform: scale(0.95);
+  transition-duration: 0.2s;
+}
+.reviews-arrow:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.reviews-count {
+  margin-left: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.reviews-stack {
+  min-width: 0;
+}
+
+/* ---------- Review card के अंदर ---------- */
+.review {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 24px 26px 20px;
+  --review-lines: 6;
+}
+.review-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.review-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  overflow: hidden;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #1c1c19;
+  background: linear-gradient(135deg, #ffe45c, #f0b800);
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(212, 164, 0, 0.35);
+}
+.review-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.review-who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.review-name {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.review-meta {
+  font-size: 0.78rem;
+  color: color-mix(in srgb, var(--swap-ink) 60%, transparent);
+}
+.review-quote {
+  margin-left: auto;
+  align-self: flex-start;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 3.6rem;
+  line-height: 0.75;
+  color: var(--gold);
+}
+.review-text {
+  flex: 1;
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--swap-ink) 78%, transparent);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--review-lines);
+  line-clamp: var(--review-lines);
+}
+.review-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--swap-media-edge);
+}
+.review-stars {
+  font-size: 1.05rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.review-stars-off {
+  color: color-mix(in srgb, var(--swap-ink) 20%, transparent);
+}
+.review-service {
+  padding: 5px 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: right;
+  background: var(--swap-badge);
+  border-radius: 999px;
+}
+
+/* =====================================================================
+   PART 3 — Responsive
+   ===================================================================== */
+
+/* Tablet: heading ऊपर, cards नीचे */
+@media (max-width: 900px) {
+  .reviews {
+    padding: 64px 24px 72px;
+  }
+  .reviews-inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .reviews-hint {
+    margin-bottom: 22px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .reviews {
+    padding: 48px 18px 56px;
+  }
+  .reviews-title {
+    font-size: clamp(2rem, 9vw, 2.6rem);
+  }
+  .reviews-subtitle {
+    font-size: 1rem;
+  }
+  .review {
+    --review-lines: 5;
+    gap: 12px;
+    padding: 20px 20px 16px;
+  }
+  .review-text {
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+  .review-quote {
+    font-size: 3rem;
+  }
+  .review-service {
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-arrow {
+    transition: none;
+  }
+}

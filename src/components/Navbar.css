@@ -1,0 +1,390 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+/* #root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  margin: 25px;
+}
+
+body{
+  margin: 0;
+}
+
+.navbar {
+  position: absolute;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+  border-top: 6px solid var(--gold);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: var(--ink);
+  border: 2px solid gold;
+  border-radius: 25px;
+} */
+
+
+
+/* this is upgraded part  */
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  /* padding: 1rem; */
+  text-align: center;
+}
+
+body {
+  margin: 0;
+}
+
+.navbar {
+  position: relative;
+  width: min(1200px, calc(100% - 32px));
+  margin: 20px auto;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border-top: 6px solid var(--gold);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: var(--ink);
+  /* border: 1px solid rgba(255, 255, 255, 0.55); */
+  border: 1px solid gold;
+  border-top-width: 6px;
+  border-top-color: var(--gold);
+  border-radius: 25px;
+}
+/* this is end of upgrade */
+
+.navbar *,
+.navbar *::before,
+.navbar *::after {
+  box-sizing: border-box;
+}
+
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+  
+}
+
+.navbar-inner {
+  position: relative;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  
+}
+
+/* ---------- Logo ---------- */
+.brand {
+  text-decoration: none;
+  color: inherit;
+  flex-shrink: 0;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.logo-dev,
+.logo-paints {
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.32em;
+}
+.logo-dev {
+  color: #1f1f1f;
+  margin-bottom: 4px;
+}
+.logo-paints {
+  color: var(--gold-dark);
+}
+.logo-tag {
+  margin-top: 6px;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: #777;
+  font-weight: 500;
+}
+
+/* ---------- Menu (desktop) ---------- */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links > li > a,
+.dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 8px 2px;
+  cursor: pointer;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s, color 0.2s;
+}
+.nav-links > li > a:hover,
+.dropdown-toggle:hover {
+  border-bottom-color: var(--gold);
+}
+.caret {
+  font-size: 0.7rem;
+  transition: transform 0.2s;
+}
+.has-dropdown.open .caret {
+  transform: rotate(180deg);
+}
+
+/* Dropdown */
+.has-dropdown {
+  position: relative;
+}
+.dropdown {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: -12px;
+  min-width: 210px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+.has-dropdown.open .dropdown {
+  display: block;
+}
+.dropdown a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+.dropdown a:hover {
+  background: #fff6cc;
+}
+/* desktop पर hover से भी खुले */
+@media (min-width: 1081px) and (hover: hover) {
+  .has-dropdown:hover .dropdown {
+    display: block;
+  }
+}
+
+/* Phones + WhatsApp */
+.nav-contact {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.phones {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.phones a {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.phones a:hover {
+  color: var(--gold-dark);
+}
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  background: var(--gold);
+  color: #1f1f1f;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+.whatsapp-btn:hover {
+  background: #25d366;
+}
+.whatsapp-btn:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Hamburger (hidden on desktop) ---------- */
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: var(--gold);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+.menu-toggle span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: #1f1f1f;
+  border-radius: 2px;
+  transition: transform 0.25s, opacity 0.2s;
+}
+.menu-toggle.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.menu-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ---------- Tablet + Mobile ---------- */
+@media (max-width: 1080px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 12px 24px 24px;
+    background: #fff;
+    border-top: 1px solid var(--line);
+    box-shadow: 0 16px 24px rgba(0, 0, 0, 0.1);
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+  }
+  .nav-menu.open {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .nav-links > li {
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-links > li > a,
+  .dropdown-toggle {
+    width: 100%;
+    padding: 14px 2px;
+    font-size: 1rem;
+    border-bottom: 0;
+  }
+  .dropdown-toggle {
+    justify-content: flex-start;
+  }
+  .caret {
+    margin-left: auto;
+  }
+
+  /* mobile पर dropdown नीचे खुलता है (floating नहीं) */
+  .dropdown {
+    position: static;
+    min-width: 0;
+    padding: 0 0 8px 28px;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .nav-contact {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .phones {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .phones a {
+    font-size: 0.95rem;
+  }
+  .whatsapp-btn {
+    justify-content: center;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .navbar-inner {
+    padding: 8px 14px;
+  }
+  .logo-icon {
+    width: 38px;
+    height: 45px;
+  }
+  .logo-dev,
+  .logo-paints {
+    font-size: 0.95rem;
+    letter-spacing: 0.26em;
+  }
+  .logo-tag {
+    font-size: 0.52rem;
+  }
+  .nav-menu {
+    padding: 8px 14px 20px;
+  }
+  .phones {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar * {
+    transition: none !important;
+  }
+}

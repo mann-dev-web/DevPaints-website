@@ -1,0 +1,366 @@
+
+/* =====================================
+   FAQ SECTION
+===================================== */
+
+.faq-section {
+  width: 100%;
+  padding: 90px 4.8%;
+  background: #ffffff;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.faq-container {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(40px, 7vw, 100px);
+  align-items: start;
+}
+
+/* =====================================
+   LEFT SIDE
+===================================== */
+
+.faq-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.faq-eyebrow {
+  margin-bottom: 16px;
+
+  color: #c1a51e;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.faq-left h2 {
+  margin: 0;
+
+  color: #24241f;
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: clamp(42px, 5vw, 55px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -1.7px;
+}
+
+.faq-subtitle {
+  margin: 18px 0 27px;
+
+  color: #85857e;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+/* =====================================
+   WHATSAPP BUTTON
+===================================== */
+
+.faq-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 53px;
+  padding: 0 24px;
+
+  border: 1px solid #eac500;
+  border-radius: 10px;
+
+  background: #f5cc00;
+  color: #24241f;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 0 rgba(185, 153, 0, 0.12);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.faq-whatsapp-btn:hover {
+  background: #ffda16;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(200, 166, 0, 0.23);
+}
+
+.faq-whatsapp-btn:active {
+  transform: translateY(-1px) scale(0.97);
+  box-shadow: 0 3px 8px rgba(200, 166, 0, 0.2);
+}
+
+.faq-whatsapp-btn:focus-visible {
+  outline: 3px solid rgba(230, 190, 0, 0.4);
+  outline-offset: 4px;
+}
+
+/* =====================================
+   RIGHT FAQ LIST
+===================================== */
+
+.faq-right {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  width: 100%;
+
+  border: 1px solid #e8e8df;
+  border-radius: 12px;
+
+  background: #fafaf8;
+
+  overflow: hidden;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Hover */
+
+.faq-item:hover {
+  border-color: #e6d46c;
+  background: #fffef8;
+}
+
+/* Active */
+
+.faq-item.faq-active {
+  border-color: #e4c400;
+  background: #fffefa;
+  box-shadow: 0 4px 15px rgba(190, 165, 0, 0.06);
+}
+
+/* =====================================
+   QUESTION BUTTON
+===================================== */
+
+.faq-question {
+  width: 100%;
+  min-height: 60px;
+  padding: 14px 19px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  border: none;
+  background: transparent;
+
+  color: #292923;
+
+  text-align: left;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  cursor: pointer;
+}
+
+.faq-question > span:first-child {
+  flex: 1;
+}
+
+.faq-question:hover {
+  color: #8e7600;
+}
+
+/* =====================================
+   PLUS / MINUS ICON
+===================================== */
+
+.faq-toggle-icon {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid #e8ca23;
+  border-radius: 50%;
+
+  background: #fff8d7;
+  color: #a88b00;
+
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.faq-item:hover .faq-toggle-icon {
+  background: #f8eaa5;
+  transform: scale(1.07);
+}
+
+.faq-active .faq-toggle-icon {
+  background: #f3d000;
+  color: #25251f;
+  transform: rotate(180deg);
+}
+
+/* =====================================
+   EXPANDABLE ANSWER
+===================================== */
+
+.faq-answer-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+
+  transition: grid-template-rows 0.35s ease;
+}
+
+.faq-answer-wrapper.answer-open {
+  grid-template-rows: 1fr;
+}
+
+.faq-answer {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.faq-answer p {
+  margin: 0;
+  padding: 0 19px 19px;
+
+  color: #85857e;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 900px) {
+  .faq-section {
+    padding: 75px 5%;
+  }
+
+  .faq-container {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 35px;
+  }
+
+  .faq-left h2 {
+    font-size: 43px;
+  }
+
+  .faq-question {
+    font-size: 13px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 650px) {
+  .faq-section {
+    padding: 65px 20px;
+  }
+
+  .faq-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .faq-left h2 {
+    font-size: 43px;
+    letter-spacing: -1.2px;
+  }
+
+  .faq-subtitle {
+    margin: 15px 0 23px;
+    font-size: 14px;
+  }
+
+  .faq-whatsapp-btn {
+    min-height: 49px;
+    padding: 0 21px;
+    font-size: 14px;
+  }
+
+  .faq-right {
+    gap: 9px;
+  }
+
+  .faq-question {
+    min-height: 58px;
+    padding: 13px 14px;
+    font-size: 12px;
+  }
+
+  .faq-toggle-icon {
+    width: 25px;
+    height: 25px;
+    font-size: 18px;
+  }
+
+  .faq-answer p {
+    padding: 0 14px 16px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 380px) {
+  .faq-section {
+    padding: 55px 15px;
+  }
+
+  .faq-left h2 {
+    font-size: 37px;
+  }
+
+  .faq-question {
+    font-size: 11px;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item,
+  .faq-toggle-icon,
+  .faq-whatsapp-btn,
+  .faq-answer-wrapper {
+    transition: none;
+  }
+}

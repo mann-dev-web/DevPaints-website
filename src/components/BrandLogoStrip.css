@@ -1,0 +1,124 @@
+
+.brand-strip {
+  width: 100%;
+  height: var(--strip-height, 100px);
+  max-width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: var(--strip-background, #fff);
+  border-block: 1px solid #eeeeea;
+}
+
+.brand-strip-viewport {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.brand-strip-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.brand-strip-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  flex-shrink: 0;
+  animation: brandInfiniteLoop var(--loop-duration, 25s) linear infinite;
+  will-change: transform;
+}
+
+.brand-strip-track.is-paused {
+  animation-play-state: paused;
+}
+
+.brand-logo-group {
+  display: flex;
+  align-items: center;
+  gap: var(--logo-gap, 75px);
+  padding-right: var(--logo-gap, 75px);
+  flex-shrink: 0;
+}
+
+.brand-logo-item {
+  height: 100%;
+  min-width: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-logo-item img {
+  width: auto;
+  max-width: 150px;
+  height: var(--logo-height, 43px);
+  object-fit: contain;
+  filter: grayscale(1) brightness(0);
+  opacity: 0.75;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.brand-logo-item:hover img {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+@keyframes brandInfiniteLoop {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 900px) {
+  .brand-logo-group {
+    gap: 50px;
+    padding-right: 50px;
+  }
+
+  .brand-logo-item {
+    min-width: 85px;
+  }
+
+  .brand-logo-item img {
+    max-height: 36px;
+    max-width: 120px;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand-strip {
+    height: var(--strip-height, 80px);
+  }
+
+  .brand-logo-group {
+    gap: 35px;
+    padding-right: 35px;
+  }
+
+  .brand-logo-item {
+    min-width: 70px;
+  }
+
+  .brand-logo-item img {
+    max-height: 29px;
+    max-width: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-strip-track {
+    animation-play-state: paused;
+  }
+}

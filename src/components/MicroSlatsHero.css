@@ -1,0 +1,615 @@
+ /* this is upgraded with chatgpt */
+
+
+ 
+/* ==========================================
+   MICRO SLATS HERO
+========================================== */
+
+.micro-hero {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  max-width: 100%;
+  min-height: 720px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 85px 7% 75px;
+
+  background: #fffdf0;
+  overflow: clip;
+}
+
+/* ==========================================
+   ANIMATED BACKGROUND
+========================================== */
+
+.micro-hero-background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.micro-hero-background .micro-slats {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================
+   HERO CONTENT CONTAINER
+========================================== */
+
+.micro-hero-container {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.micro-hero-content {
+  width: 100%;
+  max-width: 760px;
+}
+
+/* ==========================================
+   HERO BADGE
+========================================== */
+
+.micro-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 16px;
+
+  border: 1px solid rgba(190, 155, 0, 0.2);
+  border-radius: 30px;
+
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(10px);
+
+  color: #625500;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  margin-bottom: 28px;
+}
+
+.micro-badge-dot {
+  width: 8px;
+  height: 8px;
+
+  background: #d4b000;
+  border-radius: 50%;
+
+  box-shadow: 0 0 0 4px rgba(212, 176, 0, 0.13);
+
+  animation: microBadgePulse 2s infinite;
+}
+
+@keyframes microBadgePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(212, 176, 0, 0.13);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(212, 176, 0, 0.04);
+  }
+}
+
+/* ==========================================
+   HERO HEADING
+========================================== */
+
+.micro-hero-title {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0 0 24px;
+
+  /* font-family: Georgia, "Times New Roman", serif; */
+  font-family: sans-serif;
+
+  font-size: clamp(55px, 7vw, 92px);
+  font-weight: 800;
+
+  line-height: 0.98;
+  letter-spacing: -3.5px;
+}
+
+.micro-title-dark {
+  color: #26251e;
+}
+
+.micro-title-gold {
+  color: #c5a400;
+}
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.micro-hero-description {
+  max-width: 650px;
+
+  color: #77766d;
+
+  font-size: 16px;
+  line-height: 1.9;
+
+  margin: 0 0 32px;
+}
+
+.micro-hero-description strong {
+  color: #333127;
+  font-weight: 700;
+}
+
+/* ==========================================
+   HERO BUTTONS
+========================================== */
+
+.micro-hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.micro-btn {
+  min-height: 54px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 15px 22px;
+
+  border-radius: 6px;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.4s ease,
+    background 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.micro-btn-primary {
+  background: rgb(8, 8, 7);
+  color: #ffffff;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.micro-btn-primary:hover {
+  background: #25D366;
+  color: #000000;
+
+  transform: translateY(-4px);
+
+  box-shadow: 0 12px 25px rgba(180, 150, 0, 0.22);
+}
+
+.micro-btn-arrow {
+  font-size: 18px;
+}
+
+.micro-btn-outline {
+  background: rgba(255, 255, 255, 0.75);
+
+  border: 1px solid #d9d4b8;
+
+  color: #333127;
+}
+
+.micro-btn-outline:hover {
+  background: #f3d000;
+  border-color: #f3d000;
+
+  transform: translateY(-4px);
+}
+
+/* ==========================================
+   TRUST LIST
+========================================== */
+
+.micro-trust-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 13px 22px;
+
+  list-style: none;
+  padding: 0;
+  margin: 0 0 35px;
+}
+
+.micro-trust-list li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #56554c;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.micro-trust-list li span {
+  font-size: 14px;
+}
+
+/* ==========================================
+   STATISTICS
+========================================== */
+
+.micro-hero-stats {
+  width: 100%;
+  max-width: 590px;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  border-top: 1px solid rgba(70, 65, 30, 0.16);
+
+  padding-top: 24px;
+}
+
+.micro-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  padding: 0 15px;
+
+  border-right: 1px solid rgba(70, 65, 30, 0.14);
+}
+
+.micro-stat:first-child {
+  padding-left: 0;
+}
+
+.micro-stat:last-child {
+  border-right: none;
+}
+
+.micro-stat strong {
+  color: #28271f;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 29px;
+  font-weight: 800;
+}
+
+.micro-stat span {
+  color: #89877d;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 1.3px;
+}
+
+/* ==========================================
+   FLOATING BUBBLES
+========================================== */
+
+.micro-hero-bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.micro-bubble {
+  position: absolute;
+
+  display: block;
+
+  border-radius: 50%;
+
+  opacity: 0.45;
+  filter: blur(1px);
+
+  animation: microFloat 8s ease-in-out infinite alternate;
+}
+
+.micro-bubble-glow {
+  width: 160px;
+  height: 160px;
+
+  top: 12%;
+  right: 13%;
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 225, 80, 0.25),
+    transparent 70%
+  );
+
+  filter: blur(10px);
+}
+
+.micro-bubble-yellow {
+  width: 55px;
+  height: 55px;
+
+  top: 20%;
+  right: 8%;
+
+  background: rgba(239, 205, 0, 0.3);
+}
+
+.micro-bubble-orange {
+  width: 30px;
+  height: 30px;
+
+  bottom: 20%;
+  right: 17%;
+
+  background: rgba(255, 145, 55, 0.28);
+
+  animation-delay: 1s;
+}
+
+.micro-bubble-blue {
+  width: 45px;
+  height: 45px;
+
+  top: 55%;
+  right: 5%;
+
+  background: rgba(80, 160, 230, 0.2);
+
+  animation-delay: 2s;
+}
+
+.micro-bubble-green {
+  width: 25px;
+  height: 25px;
+
+  top: 75%;
+  right: 30%;
+
+  background: rgba(90, 180, 100, 0.2);
+
+  animation-delay: 3s;
+}
+
+.micro-bubble-purple {
+  width: 40px;
+  height: 40px;
+
+  top: 12%;
+  right: 35%;
+
+  background: rgba(160, 100, 200, 0.16);
+
+  animation-delay: 1.5s;
+}
+
+@keyframes microFloat {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, -25px, 0);
+  }
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+
+  .micro-hero {
+    min-height: 650px;
+    padding: 75px 6%;
+  }
+
+  .micro-hero-content {
+    max-width: 680px;
+  }
+
+  .micro-hero-title {
+    font-size: clamp(52px, 8vw, 75px);
+  }
+
+  .micro-hero-description {
+    font-size: 15px;
+  }
+
+  .micro-stat {
+    padding: 0 10px;
+  }
+
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+  .micro-hero {
+    min-height: auto;
+
+    padding: 75px 6% 55px;
+
+    align-items: flex-start;
+  }
+
+  .micro-hero-container {
+    width: 100%;
+  }
+
+  .micro-hero-content {
+    max-width: 100%;
+  }
+
+  .micro-hero-badge {
+    font-size: 10px;
+    padding: 9px 13px;
+    margin-bottom: 25px;
+  }
+
+  .micro-hero-title {
+    font-size: clamp(43px, 11vw, 62px);
+
+    letter-spacing: -2px;
+    line-height: 1.04;
+
+    margin-bottom: 22px;
+  }
+
+  .micro-hero-description {
+    font-size: 14px;
+    line-height: 1.8;
+
+    margin-bottom: 26px;
+  }
+
+  .micro-hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 12px;
+
+    width: 100%;
+  }
+
+  .micro-btn {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .micro-trust-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 15px 10px;
+
+    margin-bottom: 30px;
+  }
+
+  .micro-trust-list li {
+    font-size: 11px;
+  }
+
+  .micro-hero-stats {
+    max-width: 100%;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 22px 0;
+
+    padding-top: 23px;
+  }
+
+  .micro-stat {
+    padding: 0 12px;
+  }
+
+  .micro-stat:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .micro-stat:nth-child(even) {
+    border-right: none;
+  }
+
+  .micro-stat strong {
+    font-size: 26px;
+  }
+
+  .micro-stat span {
+    font-size: 9px;
+  }
+
+  .micro-bubble-glow {
+    width: 100px;
+    height: 100px;
+  }
+
+  .micro-bubble-yellow {
+    width: 35px;
+    height: 35px;
+  }
+
+  .micro-bubble-blue,
+  .micro-bubble-purple {
+    opacity: 0.25;
+  }
+
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+
+  .micro-hero {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .micro-hero-title {
+    font-size: 42px;
+  }
+
+  .micro-hero-description {
+    font-size: 13px;
+  }
+
+  .micro-trust-list li {
+    font-size: 10px;
+  }
+
+  .micro-stat strong {
+    font-size: 24px;
+  }
+
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .micro-hero *,
+  .micro-hero *::before,
+  .micro-hero *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
